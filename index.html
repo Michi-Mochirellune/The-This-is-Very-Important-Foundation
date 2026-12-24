@@ -57,6 +57,16 @@
       padding: 10px;
     }
 
+    .marquee-bar {
+      background-color: #4b2373;
+      color: #f8f4fc;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      padding: 3px 6px;
+      border: 2px inset #b399d4;
+      margin-bottom: 8px;
+    }
+
     .header-box {
       background-color: #d8cbe8;
       border: 2px inset #efe8f7;
@@ -200,6 +210,9 @@
       margin-top: 8px;
       padding-top: 8px;
       border-top: 1px dashed #8a73a8;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .side-action-btn {
@@ -274,7 +287,7 @@
     }
 
     /* =====================================================================
-       5. SIDEBAR WIDGETS (Counter, Approved Badge, Wheel)
+       5. SIDEBAR WIDGETS (Counter, Approved Badge, Wheel, Duty Officer)
        ===================================================================== */
     .hit-counter-display {
       font-family: "Courier New", Courier, monospace;
@@ -504,12 +517,43 @@
     }
 
     /* =====================================================================
-       8. SECRET FOOTER TRIGGER & NOTE
+       8. RETRO 88x31 BANNERS, SECRET FOOTER TRIGGER & NOTE
        ===================================================================== */
+    .footer-banners {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 8px 0 6px 0;
+    }
+
+    .badge-88x31 {
+      width: 88px;
+      height: 31px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 8px;
+      font-weight: bold;
+      line-height: 1.1;
+      text-transform: uppercase;
+      border: 2px outset #b399d4;
+      user-select: none;
+      padding: 1px 2px;
+    }
+
+    .badge-ie { background-color: #003399; color: #ffffff; border-color: #6699ff; }
+    .badge-notepad { background-color: #ffffff; color: #000000; border-color: #888888; }
+    .badge-important { background-color: #643279; color: #FF8CB5; border-color: #FF8CB5; }
+    .badge-storage { background-color: #1f102e; color: #00e676; border-color: #00a854; }
+
     .bottom-meta-row {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-top: 2px;
     }
 
@@ -657,92 +701,98 @@
     }
 
     /* =====================================================================
-       10. DARK THEME (Header buttons keep identical font/size/padding)
+       10. GREEN THEME (Header buttons keep identical font/size/padding)
        ===================================================================== */
-    body.dark-mode {
-      background-color: #12081c;
-      color: #e0b3ff;
-      font-family: "Courier New", Courier, monospace;
-    }
-
-    body.dark-mode a:link {
-      color: #d580ff;
-    }
-
-    body.dark-mode a:visited {
-      color: #9f5cc4;
-    }
-
-    body.dark-mode a:active {
-      color: #ffffff;
-    }
-
-    body.dark-mode .page-wrapper {
-      background-color: #1a0c29;
-      border-color: #6d3d99;
-    }
-
-    body.dark-mode .header-box {
-      background-color: #26113b;
-      border-color: #4c2670;
-    }
-
-    body.dark-mode .logo-box {
-      background-color: #160924;
-      border-color: #6d3d99;
-    }
-
-    body.dark-mode .header-box h1,
-    body.dark-mode h2,
-    body.dark-mode h3.sub-heading {
-      color: #ecd1ff;
-    }
-
-    body.dark-mode .header-subtitle {
-      color: #d5b3f0;
-    }
-
-    body.dark-mode td.main-content {
-      border-left-color: #6d3d99;
-    }
-
-    body.dark-mode .side-box {
-      background-color: #210f33;
-      border-color: #6d3d99;
-    }
-
-    body.dark-mode .side-box-title {
-      background-color: #361954;
-      border-bottom-color: #6d3d99;
-      color: #ecd1ff;
-    }
-
-    body.dark-mode .side-action-wrap {
-      border-top-color: #6d3d99;
-    }
-
-    body.dark-mode .empty-note {
-      color: #b17ed6;
-    }
-
-    body.dark-mode h2 {
-      border-bottom-color: #6d3d99;
-    }
-
-    body.dark-mode hr.classic-hr {
-      border-top-color: #6d3d99;
-      border-bottom-color: #361954;
-    }
-
-    body.dark-mode button.retro-btn,
-    body.dark-mode button.modal-x-btn {
+    body.green-mode {
+      background-color: #163322;
+      color: #132a1c;
       font-family: Tahoma, Verdana, Arial, sans-serif;
-      background-color: #2e1547;
-      color: #e0b3ff;
-      border-color: #8c52bf;
     }
 
-    body.dark-mode .header-controls button.retro-btn {
+    body.green-mode a:link {
+      color: #1b5e20;
+    }
+
+    body.green-mode a:visited {
+      color: #2e7d32;
+    }
+
+    body.green-mode a:active {
+      color: #00e676;
+    }
+
+    body.green-mode .page-wrapper {
+      background-color: #eef7f0;
+      border-color: #66a37a;
+    }
+
+    body.green-mode .marquee-bar {
+      background-color: #1f5c36;
+      color: #e8f5e9;
+      border-color: #66a37a;
+    }
+
+    body.green-mode .header-box {
+      background-color: #c8e6cf;
+      border-color: #e8f5e9;
+    }
+
+    body.green-mode .logo-box {
+      background-color: #dff0e3;
+      border-color: #66a37a;
+    }
+
+    body.green-mode .header-box h1,
+    body.green-mode h2,
+    body.green-mode h3.sub-heading {
+      color: #143d22;
+    }
+
+    body.green-mode .header-subtitle {
+      color: #1e5631;
+    }
+
+    body.green-mode td.main-content {
+      border-left-color: #5c9970;
+    }
+
+    body.green-mode .side-box {
+      background-color: #e1f2e5;
+      border-color: #5c9970;
+    }
+
+    body.green-mode .side-box-title {
+      background-color: #a5d6b1;
+      border-bottom-color: #5c9970;
+      color: #143d22;
+    }
+
+    body.green-mode .side-action-wrap {
+      border-top-color: #5c9970;
+    }
+
+    body.green-mode .empty-note {
+      color: #3a6b4a;
+    }
+
+    body.green-mode h2 {
+      border-bottom-color: #5c9970;
+    }
+
+    body.green-mode hr.classic-hr {
+      border-top-color: #4f8a63;
+      border-bottom-color: #e8f5e9;
+    }
+
+    body.green-mode button.retro-btn,
+    body.green-mode button.modal-x-btn {
+      font-family: Tahoma, Verdana, Arial, sans-serif;
+      background-color: #b7dfc2;
+      color: #132a1c;
+      border-color: #e8f5e9;
+    }
+
+    body.green-mode .header-controls button.retro-btn {
       font-family: Tahoma, Verdana, Arial, sans-serif;
       font-size: 11px;
       line-height: 1.2;
@@ -750,135 +800,135 @@
       white-space: nowrap;
     }
 
-    body.dark-mode .hit-counter-display {
-      background-color: #0d0514;
-      color: #d580ff;
-      border-color: #6d3d99;
+    body.green-mode .hit-counter-display {
+      background-color: #10291a;
+      color: #7ef2a6;
+      border-color: #5c9970;
     }
 
-    body.dark-mode .counter-caption {
-      color: #b17ed6;
+    body.green-mode .counter-caption {
+      color: #2f6140;
     }
 
-    body.dark-mode .retro-badge {
-      background-color: #3d1c5e;
-      color: #f0dbff;
-      border-color: #8c52bf;
+    body.green-mode .retro-badge {
+      background-color: #1f5c36;
+      color: #e8f5e9;
+      border-color: #66a37a;
     }
 
-    body.dark-mode .wheel-stamp {
-      background-color: #12081c;
-      color: #e0b3ff;
-      border-color: #8c52bf;
+    body.green-mode .wheel-stamp {
+      background-color: #f4fbf5;
+      color: #1b5e20;
+      border-color: #5c9970;
     }
 
-    body.dark-mode table.retro-data-table th,
-    body.dark-mode table.retro-data-table td {
-      border-color: #6d3d99;
+    body.green-mode table.retro-data-table th,
+    body.green-mode table.retro-data-table td {
+      border-color: #5c9970;
     }
 
-    body.dark-mode table.retro-data-table th {
-      background-color: #361954;
-      color: #ecd1ff;
+    body.green-mode table.retro-data-table th {
+      background-color: #a5d6b1;
+      color: #143d22;
     }
 
-    body.dark-mode table.retro-data-table tr:nth-child(even) td {
-      background-color: #210f33;
+    body.green-mode table.retro-data-table tr:nth-child(even) td {
+      background-color: #e6f4ea;
     }
 
-    body.dark-mode .tab-bar button.retro-btn.is-active {
-      border-color: #8c52bf;
-      background-color: #46216b;
+    body.green-mode .tab-bar button.retro-btn.is-active {
+      border-color: #5c9970;
+      background-color: #8cc99c;
     }
 
-    body.dark-mode .guestbook-box {
-      background-color: #210f33;
-      border-color: #6d3d99;
+    body.green-mode .guestbook-box {
+      background-color: #e1f2e5;
+      border-color: #5c9970;
     }
 
-    body.dark-mode input.retro-input,
-    body.dark-mode select.retro-select,
-    body.dark-mode textarea.retro-textarea {
-      font-family: "Courier New", Courier, monospace;
-      background-color: #12081c;
-      color: #e0b3ff;
-      border-color: #6d3d99;
+    body.green-mode input.retro-input,
+    body.green-mode select.retro-select,
+    body.green-mode textarea.retro-textarea {
+      font-family: Tahoma, Verdana, Arial, sans-serif;
+      background-color: #ffffff;
+      color: #132a1c;
+      border-color: #5c9970;
     }
 
-    body.dark-mode .gb-entry {
-      background-color: #160924;
-      border-color: #6d3d99;
+    body.green-mode .gb-entry {
+      background-color: #ffffff;
+      border-color: #5c9970;
     }
 
-    body.dark-mode .gb-entry-meta {
-      color: #b17ed6;
-      border-bottom-color: #4c2670;
+    body.green-mode .gb-entry-meta {
+      color: #3a6b4a;
+      border-bottom-color: #a5d6b1;
     }
 
-    body.dark-mode .stamp-result {
-      background-color: #160924;
-      border-color: #a864e0;
-      color: #ecd1ff;
+    body.green-mode .stamp-result {
+      background-color: #f4fbf5;
+      border-color: #2e7d32;
+      color: #143d22;
     }
 
-    body.dark-mode details.faq-item {
-      border-color: #6d3d99;
-      background-color: #210f33;
+    body.green-mode details.faq-item {
+      border-color: #5c9970;
+      background-color: #e1f2e5;
     }
 
-    body.dark-mode details.faq-item summary {
-      background-color: #361954;
-      color: #ecd1ff;
+    body.green-mode details.faq-item summary {
+      background-color: #c8e6cf;
+      color: #143d22;
     }
 
-    body.dark-mode details.faq-item[open] summary {
-      border-bottom-color: #6d3d99;
+    body.green-mode details.faq-item[open] summary {
+      border-bottom-color: #5c9970;
     }
 
-    body.dark-mode .faq-answer {
-      background-color: #160924;
+    body.green-mode .faq-answer {
+      background-color: #f4fbf5;
     }
 
-    body.dark-mode button.secret-trigger {
-      color: #4c2670;
+    body.green-mode button.secret-trigger {
+      color: #78b38b;
     }
 
-    body.dark-mode button.secret-trigger:hover {
-      color: #d580ff;
+    body.green-mode button.secret-trigger:hover {
+      color: #1b5e20;
     }
 
-    body.dark-mode .secret-note {
-      border-color: #6d3d99;
-      background-color: #210f33;
-      color: #e0b3ff;
+    body.green-mode .secret-note {
+      border-color: #5c9970;
+      background-color: #e1f2e5;
+      color: #143d22;
     }
 
-    body.dark-mode .modal-overlay {
-      background-color: rgba(8, 2, 14, 0.84);
+    body.green-mode .modal-overlay {
+      background-color: rgba(10, 28, 17, 0.72);
     }
 
-    body.dark-mode .modal-window {
-      background-color: #1a0c29;
-      border-color: #6d3d99;
+    body.green-mode .modal-window {
+      background-color: #eef7f0;
+      border-color: #66a37a;
     }
 
-    body.dark-mode .modal-titlebar {
-      background-color: #361954;
-      border-bottom-color: #6d3d99;
+    body.green-mode .modal-titlebar {
+      background-color: #1f5c36;
+      border-bottom-color: #143d22;
     }
 
-    body.dark-mode .map-frame-wrap {
-      border-color: #6d3d99;
-      background-color: #210f33;
+    body.green-mode .map-frame-wrap {
+      border-color: #5c9970;
+      background-color: #e1f2e5;
     }
 
-    body.dark-mode .modal-statusbar {
-      background-color: #26113b;
-      border-top-color: #6d3d99;
+    body.green-mode .modal-statusbar {
+      background-color: #c8e6cf;
+      border-top-color: #5c9970;
     }
 
-    body.dark-mode table.modal-statusbar-table td.status-coords {
-      color: #e0b3ff;
+    body.green-mode table.modal-statusbar-table td.status-coords {
+      color: #143d22;
     }
 
     /* =====================================================================
@@ -964,7 +1014,7 @@
         padding-top: 10px;
       }
 
-      body.dark-mode td.main-content {
+      body.green-mode td.main-content {
         border-top-color: #6d3d99;
       }
 
@@ -1001,11 +1051,11 @@
     }
 
     /* =====================================================================
-       12. PRINT STYLES (Clean official mandate)
+       12. PRINT STYLES
        ===================================================================== */
     @media print {
       body,
-      body.dark-mode {
+      body.green-mode {
         background-color: #ffffff !important;
         color: #111111 !important;
         font-family: "Times New Roman", Times, serif !important;
@@ -1019,54 +1069,30 @@
         padding: 16px !important;
       }
 
-      .header-box {
-        background-color: #ffffff !important;
-        border: 0 !important;
-        border-bottom: 2px solid #222222 !important;
-        padding: 0 0 8px 0 !important;
-      }
-
-      .header-box h1,
-      .header-subtitle,
-      h2 {
-        color: #000000 !important;
-      }
-
       .header-controls,
       .side-action-wrap,
       .badges-box,
       .wheel-box,
       .guestbook-box,
       .tab-bar,
+      .footer-banners,
       .bottom-meta-row,
       .secret-note,
       .modal-overlay,
       .no-print {
         display: none !important;
       }
-
-      td.main-content {
-        border-left: 1px solid #666666 !important;
-      }
-
-      table.retro-data-table th,
-      table.retro-data-table td {
-        border: 1px solid #444444 !important;
-        background-color: #ffffff !important;
-        color: #000000 !important;
-      }
-
-      .hit-counter-display {
-        background-color: #ffffff !important;
-        color: #000000 !important;
-        border: 1px solid #444444 !important;
-      }
     }
   </style>
 </head>
-<body>
+<body class="green-mode">
 
   <div class="page-wrapper" id="top">
+
+    <!-- Marquee Bar (Web 1.0 status ticker) -->
+    <div class="marquee-bar no-print">
+      <marquee scrollamount="4" id="marqueeText" data-i18n="marqueeText">*** ВНИМАНИЕ: По четвергам гравитация работает в тестовом режиме *** Напоминание: все жалобы, поданные до 2026 года, перенесены на понедельник *** Экзистенциальный статус: В ШТАТНОМ РЕЖИМЕ ***</marquee>
+    </div>
 
     <!-- Header -->
     <div class="header-box" id="headerBox" data-logo-url="https://i.ibb.co/Swf6v735/Illuminati-Logo-svg.png">
@@ -1081,8 +1107,7 @@
           </div>
         </div>
         <div class="header-controls">
-          <button type="button" id="printBtn" class="retro-btn" data-i18n="printBtn">Печать мандата</button>
-          <button type="button" id="themeBtn" class="retro-btn">Вид: Светлый</button>
+          <button type="button" id="themeBtn" class="retro-btn">Вид: Фиолетовая</button>
           <button type="button" id="langBtn" class="retro-btn">RU / EN</button>
         </div>
       </div>
@@ -1106,7 +1131,9 @@
               </ul>
               <div class="side-action-wrap">
                 <button type="button" id="whereBtn" class="retro-btn side-action-btn" data-i18n="whereBtn">Где работает фонд?</button>
+                <button type="button" id="dutyBtn" class="retro-btn side-action-btn" data-i18n="dutyBtn">Вызвать дежурного</button>
               </div>
+              <div class="wheel-stamp" id="dutyStamp" style="display: none;"></div>
             </div>
 
             <div class="side-box">
@@ -1324,12 +1351,22 @@
               </form>
             </div>
             <ul class="gb-entries" id="gbEntries"></ul>
+
           </td>
         </tr>
       </tbody>
     </table>
 
     <hr class="classic-hr">
+
+    <!-- 88x31 Retro Banners -->
+    <div class="footer-banners no-print">
+      <div class="badge-88x31 badge-ie">Best viewed in IE 6.0 / 800×600</div>
+      <div class="badge-88x31 badge-notepad">Made with Notepad</div>
+      <div class="badge-88x31 badge-important">100% Очень Важно</div>
+      <div class="badge-88x31 badge-storage">No cookies! localStorage</div>
+    </div>
+
     <div class="bottom-meta-row">
       <button type="button" id="secretBtn" class="secret-trigger" aria-expanded="false" aria-controls="secretNote">[§]</button>
     </div>
@@ -1380,13 +1417,14 @@
 
   <script>
     (function () {
-      var printBtn = document.getElementById('printBtn');
       var themeBtn = document.getElementById('themeBtn');
       var langBtn = document.getElementById('langBtn');
       var headerBox = document.getElementById('headerBox');
       var logoBox = document.getElementById('logoBox');
       var foundationLogo = document.getElementById('foundationLogo');
       var whereBtn = document.getElementById('whereBtn');
+      var dutyBtn = document.getElementById('dutyBtn');
+      var dutyStamp = document.getElementById('dutyStamp');
       var mapModal = document.getElementById('mapModal');
       var closeMapX = document.getElementById('closeMapX');
       var mapIframe = document.getElementById('mapIframe');
@@ -1431,8 +1469,36 @@
       var feedbackStorageKey = 'retro_purple_feedback';
       var ideasStorageKey = 'retro_purple_ideas';
       var currentLang = 'ru';
-      var currentIsDark = false;
+      var currentIsGreen = true;
       var lastWheelIndex = -1;
+      var lastDutyIndex = -1;
+
+      var dutyReplies = {
+        ru: [
+          'Дежурный вышел за чаем. Вернётся в 2040 году.',
+          'Вы № 4928 в очереди на экзистенциальное прояснение.',
+          'Система занята: рассматривается жалоба на понедельники.',
+          'Дежурный советует просто закрыть вкладку и выпить воды.',
+          'Запрос перенаправлен в отдел несуществующих проблем.',
+          'Дежурный на обеде с 2019 года. Просьба не шуметь.',
+          'Линия перегружена: кто-то снова пытается отменить гравитацию.',
+          'Дежурный проверил папку «Важно» — там только крошки от печенья.',
+          'Ответ сформирован, но потерялся между диваном и стеной.',
+          'Совет фонда рекомендует перенести тревогу на следующий квартал.'
+        ],
+        en: [
+          'The duty officer stepped out for tea. ETA: 2040.',
+          'You are #4928 in queue for existential clarification.',
+          'System busy: reviewing a complaint against Mondays.',
+          'The duty officer recommends closing this tab and drinking water.',
+          'Request forwarded to the Department of Non-Existent Issues.',
+          'Duty officer has been on lunch since 2019. Please keep it down.',
+          'Line congested: someone is trying to cancel gravity again.',
+          'Checked the "Important" folder — only biscuit crumbs inside.',
+          'Reply drafted, then fell between the sofa and the wall.',
+          'Council advises postponing your anxiety to next quarter.'
+        ]
+      };
 
       var wheelVerdicts = {
         ru: [
@@ -1442,7 +1508,12 @@
           'ОДОБРЕНО УСЛОВНО',
           'ПЕРЕНЕСЕНО НА 2031 ГОД',
           'ПРИНЯТО К РАЗМЫШЛЕНИЮ',
-          'НЕ КРИТИЧНО, НО ЛЮБОПЫТНО'
+          'НЕ КРИТИЧНО, НО ЛЮБОПЫТНО',
+          'ЗАСЕКРЕЧЕНО ДО ПЯТНИЦЫ',
+          'ПОДЛЕЖИТ ПРОВЕРКЕ СНОМ',
+          'ВЫДАТЬ СПРАВКУ О СПРАВКЕ',
+          'НИЧЬЯ С РЕАЛЬНОСТЬЮ',
+          'ПРИЗНАНО ПОДОЗРИТЕЛЬНО ВАЖНЫМ'
         ],
         en: [
           'POSTPONED UNTIL MORNING',
@@ -1451,16 +1522,21 @@
           'CONDITIONALLY APPROVED',
           'MOVED TO 2031',
           'NOTED FOR CONTEMPLATION',
-          'NOT CRITICAL, YET CURIOUS'
+          'NOT CRITICAL, YET CURIOUS',
+          'CLASSIFIED UNTIL FRIDAY',
+          'SUBJECT TO DREAM AUDIT',
+          'ISSUE A RECEIPT FOR RECEIPT',
+          'DRAW WITH REALITY',
+          'DEEMED SUSPICIOUSLY IMPORTANT'
         ]
       };
 
       var translations = {
         ru: {
           pageTitle: 'The "This is Very Important" Foundation — Фонд "Это Очень Важно"',
-          printBtn: 'Печать мандата',
-          themeLight: 'Вид: Светлый',
-          themeDark: 'Вид: Тёмный',
+          marqueeText: '*** ВНИМАНИЕ: По четвергам гравитация работает в тестовом режиме *** Напоминание: все жалобы, поданные до 2026 года, перенесены на понедельник *** Экзистенциальный статус: В ШТАТНОМ РЕЖИМЕ ***',
+          themePurple: 'Вид: Фиолетовая',
+          themeGreen: 'Вид: Зелёная',
           navTitle: 'Навигация',
           navHome: 'Главная',
           navProjects: 'Проекты',
@@ -1469,6 +1545,7 @@
           navFaq: 'FAQ',
           navGuestbook: 'Гостевая книга',
           whereBtn: 'Где работает фонд?',
+          dutyBtn: 'Вызвать дежурного',
           statusTitle: 'Статус',
           updatedLabel: 'Обновлено:',
           stateLabel: 'Состояние:',
@@ -1554,9 +1631,9 @@
         },
         en: {
           pageTitle: 'The "This is Very Important" Foundation',
-          printBtn: 'Print Mandate',
-          themeLight: 'Theme: Light',
-          themeDark: 'Theme: Dark',
+          marqueeText: '*** NOTICE: Gravity is operating in beta mode on Thursdays *** Reminder: all claims filed before 2026 are rescheduled to Monday *** Existential status: NORMAL ***',
+          themePurple: 'Theme: Purple',
+          themeGreen: 'Theme: Green',
           navTitle: 'Navigation',
           navHome: 'Home',
           navProjects: 'Projects',
@@ -1565,6 +1642,7 @@
           navFaq: 'FAQ',
           navGuestbook: 'Guestbook',
           whereBtn: 'Where does the foundation operate?',
+          dutyBtn: 'Call duty officer',
           statusTitle: 'Status',
           updatedLabel: 'Updated:',
           stateLabel: 'State:',
@@ -1808,15 +1886,15 @@
 
       function updateThemeButtonText() {
         var dict = translations[currentLang];
-        themeBtn.textContent = currentIsDark ? dict.themeDark : dict.themeLight;
+        themeBtn.textContent = currentIsGreen ? dict.themePurple : dict.themeGreen;
       }
 
-      function applyTheme(isDark) {
-        currentIsDark = isDark;
-        if (isDark) {
-          body.classList.add('dark-mode');
+      function applyTheme(isGreen) {
+        currentIsGreen = isGreen;
+        if (isGreen) {
+          body.classList.add('green-mode');
         } else {
-          body.classList.remove('dark-mode');
+          body.classList.remove('green-mode');
         }
         updateThemeButtonText();
       }
@@ -1885,6 +1963,9 @@
         if (lastWheelIndex >= 0) {
           wheelStamp.textContent = wheelVerdicts[currentLang][lastWheelIndex];
         }
+        if (lastDutyIndex >= 0) {
+          dutyStamp.textContent = dutyReplies[currentLang][lastDutyIndex];
+        }
 
         updateThemeButtonText();
         updateDateDisplay();
@@ -1910,23 +1991,20 @@
       }
 
       try {
-        applyTheme(localStorage.getItem(themeStorageKey) === 'dark');
+        var savedTheme = localStorage.getItem(themeStorageKey);
+        applyTheme(savedTheme === 'purple' ? false : true);
       } catch (e) {
-        applyTheme(false);
+        applyTheme(true);
       }
 
       initLogo();
       updateDateDisplay();
 
-      printBtn.addEventListener('click', function () {
-        window.print();
-      });
-
       themeBtn.addEventListener('click', function () {
-        var nextIsDark = !body.classList.contains('dark-mode');
-        applyTheme(nextIsDark);
+        var nextIsGreen = !body.classList.contains('green-mode');
+        applyTheme(nextIsGreen);
         try {
-          localStorage.setItem(themeStorageKey, nextIsDark ? 'dark' : 'light');
+          localStorage.setItem(themeStorageKey, nextIsGreen ? 'green' : 'purple');
         } catch (e) {
           // Ignore storage errors
         }
@@ -1944,6 +2022,17 @@
 
       whereBtn.addEventListener('click', openMapModal);
       closeMapX.addEventListener('click', closeMapModal);
+
+      dutyBtn.addEventListener('click', function () {
+        var list = dutyReplies[currentLang];
+        var nextIndex = Math.floor(Math.random() * list.length);
+        if (list.length > 1 && nextIndex === lastDutyIndex) {
+          nextIndex = (nextIndex + 1) % list.length;
+        }
+        lastDutyIndex = nextIndex;
+        dutyStamp.style.display = 'block';
+        dutyStamp.textContent = list[nextIndex];
+      });
 
       resetMapBtn.addEventListener('click', function () {
         mapIframe.setAttribute('src', defaultMapSrc);
