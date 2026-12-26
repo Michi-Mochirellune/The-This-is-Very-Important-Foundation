@@ -1326,7 +1326,7 @@
             </details>
             <details class="faq-item">
               <summary data-i18n="faqQ5">Где хранятся мои записи?</summary>
-              <p class="faq-answer" data-i18n="faqA5">В локальном хранилище вашего браузера (localStorage). Совет фонда их не перехватывает, пока вы не нажмёте «Печать».</p>
+              <p class="faq-answer" data-i18n="faqA5">Записи гостевой книги хранятся в репозитории фонда (guestbook.json), а черновики обращений — локально в браузере (localStorage).</p>
             </details>
 
             <h2 id="guestbook" data-i18n="guestbookHeading">Гостевая книга</h2>
@@ -1346,9 +1346,10 @@
                 </table>
                 <div class="gb-actions">
                   <button type="submit" class="retro-btn" data-i18n="gbSubmitBtn">Отправить</button>
-                  <button type="button" id="gbClearBtn" class="retro-btn" data-i18n="gbClearBtn">Очистить</button>
+                  <button type="button" id="gbClearBtn" class="retro-btn" data-i18n="gbClearBtn" style="display: none;">Очистить</button>
                 </div>
               </form>
+              <div class="stamp-result" id="gbStatus"></div>
             </div>
             <ul class="gb-entries" id="gbEntries"></ul>
 
@@ -1364,7 +1365,7 @@
       <div class="badge-88x31 badge-ie">Best viewed in IE 6.0 / 800×600</div>
       <div class="badge-88x31 badge-notepad">Made with Notepad</div>
       <div class="badge-88x31 badge-important">100% Очень Важно</div>
-      <div class="badge-88x31 badge-storage">No cookies! localStorage</div>
+      <div class="badge-88x31 badge-storage">Shared Guestbook</div>
     </div>
 
     <div class="bottom-meta-row">
@@ -1435,6 +1436,7 @@
       var gbNameInput = document.getElementById('gbName');
       var gbMessageInput = document.getElementById('gbMessage');
       var gbClearBtn = document.getElementById('gbClearBtn');
+      var gbStatusEl = document.getElementById('gbStatus');
       var gbEntriesEl = document.getElementById('gbEntries');
       var wheelBtn = document.getElementById('wheelBtn');
       var wheelStamp = document.getElementById('wheelStamp');
@@ -1465,9 +1467,11 @@
       var themeStorageKey = 'retro_purple_theme';
       var langStorageKey = 'retro_purple_lang';
       var FOUNDATION_LOGO_URL = 'https://i.ibb.co/Swf6v735/Illuminati-Logo-svg.png';
-      var guestbookStorageKey = 'retro_purple_guestbook';
+      var GUESTBOOK_API_URL = 'https://guestbookeov.haruhimichika.workers.dev';
       var feedbackStorageKey = 'retro_purple_feedback';
       var ideasStorageKey = 'retro_purple_ideas';
+      var cachedGuestbook = [];
+      var guestbookLoaded = false;
       var currentLang = 'ru';
       var currentIsGreen = true;
       var lastWheelIndex = -1;
@@ -1613,7 +1617,7 @@
           faqQ4: 'Когда рассмотрят мою жалобу?',
           faqA4: 'В порядке живой очереди. Текущее расчётное окно ожидания указано на штампе после подачи заявки.',
           faqQ5: 'Где хранятся мои записи?',
-          faqA5: 'В локальном хранилище вашего браузера (localStorage). Совет фонда их не перехватывает, пока вы не нажмёте «Печать».',
+          faqA5: 'Записи гостевой книги хранятся в репозитории фонда (guestbook.json), а черновики обращений — локально в браузере (localStorage).',
           guestbookHeading: 'Гостевая книга',
           gbNameLabel: 'Имя:',
           gbNamePlaceholder: 'Аноним',
@@ -1621,6 +1625,11 @@
           gbMessagePlaceholder: 'Оставьте запись...',
           gbSubmitBtn: 'Отправить',
           gbClearBtn: 'Очистить',
+          gbLoading: 'Загрузка записей...',
+          gbLoadError: 'Не удалось загрузить общую гостевую книгу.',
+          gbSending: 'Отправка в архив...',
+          gbSent: 'Запись добавлена в общую гостевую книгу.',
+          gbSendError: 'Ошибка при отправке записи.',
           gbEmpty: 'Записей пока нет.',
           gbAnon: 'Аноним',
           modalTitle: 'Где работает фонд',
@@ -1710,7 +1719,7 @@
           faqQ4: 'When will my complaint be reviewed?',
           faqA4: 'In order of arrival. The current estimated review window is printed on your stamp after submission.',
           faqQ5: 'Where are my entries stored?',
-          faqA5: 'In your browser\'s local storage (localStorage). The Council does not intercept them unless you press Print.',
+          faqA5: 'Guestbook entries are stored in the foundation repository (guestbook.json), while appeal drafts stay in localStorage.',
           guestbookHeading: 'Guestbook',
           gbNameLabel: 'Name:',
           gbNamePlaceholder: 'Anonymous',
@@ -1718,6 +1727,11 @@
           gbMessagePlaceholder: 'Leave a note...',
           gbSubmitBtn: 'Submit',
           gbClearBtn: 'Clear',
+          gbLoading: 'Loading entries...',
+          gbLoadError: 'Could not load the shared guestbook.',
+          gbSending: 'Submitting...',
+          gbSent: 'Entry added to the shared guestbook.',
+          gbSendError: 'Failed to submit entry.',
           gbEmpty: 'No entries yet.',
           gbAnon: 'Anonymous',
           modalTitle: 'Where the foundation operates',
@@ -1743,6 +1757,16 @@
           localStorage.setItem(key, JSON.stringify(arr));
         } catch (e) {
           // Ignore storage errors
+        }
+      }
+
+      function setGuestbookStatus(text, isVisible) {
+        if (!gbStatusEl) return;
+        gbStatusEl.textContent = text || '';
+        if (isVisible) {
+          gbStatusEl.classList.add('is-visible');
+        } else {
+          gbStatusEl.classList.remove('is-visible');
         }
       }
 
@@ -1847,21 +1871,28 @@
         }
       }
 
-      function renderGuestbook() {
-        var entries = loadJsonArray(guestbookStorageKey);
+      function renderGuestbook(emptyMessageOverride) {
         var dict = translations[currentLang];
         gbEntriesEl.innerHTML = '';
 
-        if (entries.length === 0) {
+        if (!guestbookLoaded && !emptyMessageOverride) {
+          var loadingLi = document.createElement('li');
+          loadingLi.className = 'empty-note';
+          loadingLi.textContent = dict.gbLoading;
+          gbEntriesEl.appendChild(loadingLi);
+          return;
+        }
+
+        if (!Array.isArray(cachedGuestbook) || cachedGuestbook.length === 0) {
           var emptyLi = document.createElement('li');
           emptyLi.className = 'empty-note';
-          emptyLi.textContent = dict.gbEmpty;
+          emptyLi.textContent = emptyMessageOverride || dict.gbEmpty;
           gbEntriesEl.appendChild(emptyLi);
           return;
         }
 
-        for (var i = entries.length - 1; i >= 0; i--) {
-          var item = entries[i];
+        for (var i = cachedGuestbook.length - 1; i >= 0; i--) {
+          var item = cachedGuestbook[i];
           var li = document.createElement('li');
           li.className = 'gb-entry';
 
@@ -1882,6 +1913,23 @@
           li.appendChild(textP);
           gbEntriesEl.appendChild(li);
         }
+      }
+
+      function loadRemoteGuestbook() {
+        fetch(GUESTBOOK_API_URL, { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            cachedGuestbook = Array.isArray(data) ? data : [];
+            guestbookLoaded = true;
+            renderGuestbook();
+          })
+          .catch(function () {
+            guestbookLoaded = true;
+            renderGuestbook(translations[currentLang].gbLoadError);
+          });
       }
 
       function updateThemeButtonText() {
@@ -1999,6 +2047,7 @@
 
       initLogo();
       updateDateDisplay();
+      loadRemoteGuestbook();
 
       themeBtn.addEventListener('click', function () {
         var nextIsGreen = !body.classList.contains('green-mode');
@@ -2044,20 +2093,42 @@
         if (!msg) {
           return;
         }
+        var dict = translations[currentLang];
         var name = gbNameInput.value.trim();
         var now = new Date();
         var dateStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString().slice(0, 5);
-        var entries = loadJsonArray(guestbookStorageKey);
-        entries.push({ name: name, message: msg, date: dateStr });
-        saveJsonArray(guestbookStorageKey, entries);
-        gbMessageInput.value = '';
-        renderGuestbook();
+        var submitBtn = gbForm.querySelector('button[type="submit"]');
+
+        if (submitBtn) submitBtn.disabled = true;
+        setGuestbookStatus(dict.gbSending, true);
+
+        fetch(GUESTBOOK_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: name, message: msg, date: dateStr })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (updated) {
+            cachedGuestbook = Array.isArray(updated) ? updated : cachedGuestbook;
+            guestbookLoaded = true;
+            gbMessageInput.value = '';
+            renderGuestbook();
+            setGuestbookStatus(dict.gbSent, true);
+          })
+          .catch(function () {
+            setGuestbookStatus(dict.gbSendError, true);
+          })
+          .finally(function () {
+            if (submitBtn) submitBtn.disabled = false;
+          });
       });
 
-      gbClearBtn.addEventListener('click', function () {
-        saveJsonArray(guestbookStorageKey, []);
-        renderGuestbook();
-      });
+      if (gbClearBtn) {
+        gbClearBtn.style.display = 'none';
+      }
 
       wheelBtn.addEventListener('click', function () {
         var list = wheelVerdicts[currentLang];
