@@ -1,0 +1,1099 @@
+/* =====================================================================
+   1. GLOBAL RESET & BASE (Web 1.0 Purple Palette, 0px corners)
+   ===================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #2e1a47;
+  background-image: url("https://img.magnific.com/free-vector/matrix-style-binary-code-digital-background-with-falling-numbers_1017-25336.jpg?semt=ais_hybrid&w=740&q=80");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: #1f102e;
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 12px;
+}
+
+a:link {
+  color: #4b0082;
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #800080;
+  text-decoration: underline;
+}
+
+a:active {
+  color: #c026d3;
+}
+
+/* =====================================================================
+   2. MAIN CONTAINER & COMPACT HEADER
+   ===================================================================== */
+.page-wrapper {
+  max-width: 1200px;
+  width: 96%;
+  margin: 0 auto;
+  background-color: #f8f4fc;
+  border: 2px outset #b399d4;
+  padding: 14px;
+}
+
+.marquee-bar {
+  background-color: #4b2373;
+  color: #f8f4fc;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  padding: 3px 6px;
+  border: 2px inset #b399d4;
+  margin-bottom: 8px;
+}
+
+.header-box {
+  background-color: #d8cbe8;
+  border: 2px inset #efe8f7;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+
+.header-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.logo-box {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ede6f5;
+  border: 2px inset #b399d4;
+  padding: 2px;
+  overflow: hidden;
+}
+
+.logo-box img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.logo-box.is-hidden {
+  display: none;
+}
+
+.header-titles {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.header-box h1 {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 20px;
+  line-height: 1.15;
+  color: #26103b;
+  margin: 0 0 2px 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.header-subtitle {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 13px;
+  line-height: 1.15;
+  color: #361954;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+/* =====================================================================
+   3. TWO-COLUMN DESKTOP TABLE LAYOUT
+   ===================================================================== */
+table.layout-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+td.sidebar {
+  width: 210px;
+  vertical-align: top;
+  padding-right: 10px;
+}
+
+td.main-content {
+  vertical-align: top;
+  border-left: 1px solid #8a73a8;
+  padding-left: 12px;
+  min-width: 0;
+}
+
+.side-box {
+  background-color: #ede6f5;
+  border: 1px solid #8a73a8;
+  padding: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.side-box-title {
+  font-weight: bold;
+  background-color: #c7b5de;
+  border-bottom: 1px solid #8a73a8;
+  color: #26103b;
+  padding: 3px 5px;
+  margin: -8px -8px 6px -8px;
+}
+
+.side-menu {
+  list-style-type: square;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.side-menu li {
+  margin-bottom: 4px;
+}
+
+.side-menu a.is-current {
+  font-weight: bold;
+  text-decoration: none;
+  color: #26103b;
+}
+
+.side-action-wrap {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #8a73a8;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.side-action-btn {
+  width: 100%;
+  text-align: left;
+  font-weight: bold;
+}
+
+/* =====================================================================
+   4. TYPOGRAPHY & BUTTONS (Locked header button size in both themes)
+   ===================================================================== */
+h2 {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  color: #361954;
+  border-bottom: 1px solid #8a73a8;
+  padding-bottom: 2px;
+  margin: 14px 0 8px 0;
+}
+
+h2.first-heading {
+  margin-top: 0;
+}
+
+h3.sub-heading {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14px;
+  color: #361954;
+  margin: 10px 0 4px 0;
+}
+
+p {
+  margin: 0 0 10px 0;
+}
+
+.empty-note {
+  font-style: italic;
+  color: #5b4375;
+}
+
+hr.classic-hr {
+  border: 0;
+  border-top: 1px solid #6e538c;
+  border-bottom: 1px solid #efe8f7;
+  height: 0;
+  margin: 14px 0 6px 0;
+}
+
+button.retro-btn {
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.2;
+  background-color: #cfc0e3;
+  color: #1f102e;
+  border: 2px outset #efe8f7;
+  border-radius: 0;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+
+button.retro-btn:active {
+  border: 2px inset #efe8f7;
+}
+
+.header-controls button.retro-btn {
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 3px 6px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+/* =====================================================================
+   5. SIDEBAR WIDGETS (Counter, Approved Badge, Wheel, Duty Officer)
+   ===================================================================== */
+.hit-counter-display {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-align: center;
+  background-color: #1f102e;
+  color: #e0b3ff;
+  border: 2px inset #b399d4;
+  padding: 4px 6px;
+  margin: 4px 0 6px 0;
+}
+
+.counter-caption {
+  font-size: 11px;
+  text-align: center;
+  color: #4a3561;
+  margin: 0;
+}
+
+.retro-badge {
+  border: 2px outset #b399d4;
+  background-color: #4b2373;
+  color: #f8f4fc;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+  padding: 5px 4px;
+  line-height: 1.3;
+}
+
+.wheel-stamp {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  font-weight: bold;
+  text-align: center;
+  color: #4b0082;
+  background-color: #f8f4fc;
+  border: 2px dashed #8a73a8;
+  padding: 5px 4px;
+  margin-top: 6px;
+  min-height: 28px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================================================
+   6. ARCHIVE TABLE WITH HORIZONTAL SCROLL WRAPPER
+   ===================================================================== */
+.table-scroll-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 6px 0 12px 0;
+}
+
+table.retro-data-table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 12px;
+}
+
+table.retro-data-table th,
+table.retro-data-table td {
+  border: 1px solid #8a73a8;
+  padding: 5px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.retro-data-table th {
+  background-color: #c7b5de;
+  color: #26103b;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+table.retro-data-table tr:nth-child(even) td {
+  background-color: #f1eaf9;
+}
+
+/* =====================================================================
+   7. APPEALS TABS, FORMS, GUESTBOOK & FAQ
+   ===================================================================== */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.tab-bar button.retro-btn.is-active {
+  border: 2px inset #efe8f7;
+  background-color: #b59ed4;
+  font-weight: bold;
+}
+
+.submission-panel {
+  display: none;
+}
+
+.submission-panel.is-active {
+  display: block;
+}
+
+.guestbook-box {
+  background-color: #ede6f5;
+  border: 1px solid #8a73a8;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+table.guestbook-form-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.guestbook-form-table td {
+  padding: 2px 4px 4px 0;
+  vertical-align: middle;
+}
+
+table.guestbook-form-table td.gb-label {
+  width: 96px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+input.retro-input,
+select.retro-select,
+textarea.retro-textarea {
+  width: 100%;
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+  font-size: 12px;
+  background-color: #ffffff;
+  color: #1f102e;
+  border: 2px inset #b399d4;
+  border-radius: 0;
+  padding: 3px 5px;
+}
+
+textarea.retro-textarea {
+  resize: vertical;
+  min-height: 54px;
+}
+
+.gb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.gb-entries {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gb-entry {
+  border: 1px solid #8a73a8;
+  background-color: #ffffff;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.gb-entry-meta {
+  font-size: 11px;
+  color: #5b4375;
+  border-bottom: 1px dashed #c7b5de;
+  padding-bottom: 2px;
+  margin-bottom: 4px;
+}
+
+.gb-entry-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.stamp-result {
+  display: none;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border: 2px dashed #6e2f9c;
+  background-color: #f8f4fc;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  font-weight: bold;
+  color: #3b1361;
+}
+
+.stamp-result.is-visible {
+  display: block;
+}
+
+details.faq-item {
+  border: 1px solid #8a73a8;
+  background-color: #ede6f5;
+  margin-bottom: 6px;
+}
+
+details.faq-item summary {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 5px 8px;
+  background-color: #d8cbe8;
+  color: #26103b;
+  list-style-position: inside;
+}
+
+details.faq-item[open] summary {
+  border-bottom: 1px solid #8a73a8;
+}
+
+.faq-answer {
+  padding: 6px 8px;
+  margin: 0;
+  font-size: 12px;
+  background-color: #f8f4fc;
+}
+
+/* =====================================================================
+   8. RETRO 88x31 BANNERS, SECRET FOOTER TRIGGER & NOTE
+   ===================================================================== */
+.footer-banners {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0 6px 0;
+}
+
+.badge-88x31 {
+  width: 88px;
+  height: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 8px;
+  font-weight: bold;
+  line-height: 1.1;
+  text-transform: uppercase;
+  border: 2px outset #b399d4;
+  user-select: none;
+  padding: 1px 2px;
+}
+
+.badge-ie { background-color: #003399; color: #ffffff; border-color: #6699ff; }
+.badge-notepad { background-color: #ffffff; color: #000000; border-color: #888888; }
+.badge-important { background-color: #643279; color: #FF8CB5; border-color: #FF8CB5; }
+.badge-storage { background-color: #1f102e; color: #00e676; border-color: #00a854; }
+
+.bottom-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+button.secret-trigger {
+  background: transparent;
+  border: 0;
+  padding: 0 2px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 10px;
+  color: #b7a3cf;
+  cursor: pointer;
+}
+
+button.secret-trigger:hover {
+  color: #4b0082;
+  text-decoration: underline;
+}
+
+.secret-note {
+  display: none;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 2px inset #b399d4;
+  background-color: #ede6f5;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  color: #26103b;
+}
+
+.secret-note.is-open {
+  display: block;
+}
+
+/* =====================================================================
+   9. MODAL MAP WINDOW
+   ===================================================================== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(24, 10, 38, 0.72);
+  z-index: 9999;
+  padding: 12px;
+  overflow: auto;
+}
+
+.modal-overlay.is-open {
+  display: block;
+}
+
+.modal-window {
+  max-width: 720px;
+  width: 100%;
+  margin: 24px auto;
+  background-color: #f8f4fc;
+  border: 2px outset #b399d4;
+}
+
+.modal-titlebar {
+  background-color: #4b2373;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 4px 6px;
+  border-bottom: 1px solid #26103b;
+}
+
+table.modal-titlebar-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.modal-titlebar-table td.modal-title-text {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+table.modal-titlebar-table td.modal-title-close {
+  text-align: right;
+  width: 1%;
+  vertical-align: middle;
+}
+
+button.modal-x-btn {
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  background-color: #cfc0e3;
+  color: #1f102e;
+  border: 2px outset #efe8f7;
+  border-radius: 0;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+
+button.modal-x-btn:active {
+  border: 2px inset #efe8f7;
+}
+
+.modal-body {
+  padding: 8px;
+}
+
+.map-frame-wrap {
+  border: 2px inset #b399d4;
+  background-color: #ede6f5;
+  padding: 2px;
+}
+
+.map-frame {
+  display: block;
+  width: 100%;
+  height: 360px;
+  border: 0;
+}
+
+.modal-statusbar {
+  background-color: #d8cbe8;
+  border-top: 1px solid #8a73a8;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+table.modal-statusbar-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.modal-statusbar-table td.status-coords {
+  vertical-align: middle;
+  font-family: "Courier New", Courier, monospace;
+  color: #26103b;
+}
+
+table.modal-statusbar-table td.status-actions {
+  vertical-align: middle;
+  text-align: right;
+  white-space: nowrap;
+  width: 1%;
+}
+
+/* =====================================================================
+   10. GREEN THEME (Header buttons keep identical font/size/padding)
+   ===================================================================== */
+body.green-mode {
+  background-color: #163322;
+  background-image: url("https://img.magnific.com/free-vector/matrix-style-binary-code-digital-background-with-falling-numbers_1017-25336.jpg?semt=ais_hybrid&w=740&q=80");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: #132a1c;
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+}
+
+body.green-mode a:link {
+  color: #1b5e20;
+}
+
+body.green-mode a:visited {
+  color: #2e7d32;
+}
+
+body.green-mode a:active {
+  color: #00e676;
+}
+
+body.green-mode .page-wrapper {
+  background-color: #eef7f0;
+  border-color: #66a37a;
+}
+
+body.green-mode .marquee-bar {
+  background-color: #1f5c36;
+  color: #e8f5e9;
+  border-color: #66a37a;
+}
+
+body.green-mode .header-box {
+  background-color: #c8e6cf;
+  border-color: #e8f5e9;
+}
+
+body.green-mode .logo-box {
+  background-color: #dff0e3;
+  border-color: #66a37a;
+}
+
+body.green-mode .header-box h1,
+body.green-mode h2,
+body.green-mode h3.sub-heading {
+  color: #143d22;
+}
+
+body.green-mode .header-subtitle {
+  color: #1e5631;
+}
+
+body.green-mode td.main-content {
+  border-left-color: #5c9970;
+}
+
+body.green-mode .side-box {
+  background-color: #e1f2e5;
+  border-color: #5c9970;
+}
+
+body.green-mode .side-box-title {
+  background-color: #a5d6b1;
+  border-bottom-color: #5c9970;
+  color: #143d22;
+}
+
+body.green-mode .side-menu a.is-current {
+  color: #143d22;
+}
+
+body.green-mode .side-action-wrap {
+  border-top-color: #5c9970;
+}
+
+body.green-mode .empty-note {
+  color: #3a6b4a;
+}
+
+body.green-mode h2 {
+  border-bottom-color: #5c9970;
+}
+
+body.green-mode hr.classic-hr {
+  border-top-color: #4f8a63;
+  border-bottom-color: #e8f5e9;
+}
+
+body.green-mode button.retro-btn,
+body.green-mode button.modal-x-btn {
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+  background-color: #b7dfc2;
+  color: #132a1c;
+  border-color: #e8f5e9;
+}
+
+body.green-mode .header-controls button.retro-btn {
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+
+body.green-mode .hit-counter-display {
+  background-color: #10291a;
+  color: #7ef2a6;
+  border-color: #5c9970;
+}
+
+body.green-mode .counter-caption {
+  color: #2f6140;
+}
+
+body.green-mode .retro-badge {
+  background-color: #1f5c36;
+  color: #e8f5e9;
+  border-color: #66a37a;
+}
+
+body.green-mode .wheel-stamp {
+  background-color: #f4fbf5;
+  color: #1b5e20;
+  border-color: #5c9970;
+}
+
+body.green-mode table.retro-data-table th,
+body.green-mode table.retro-data-table td {
+  border-color: #5c9970;
+}
+
+body.green-mode table.retro-data-table th {
+  background-color: #a5d6b1;
+  color: #143d22;
+}
+
+body.green-mode table.retro-data-table tr:nth-child(even) td {
+  background-color: #e6f4ea;
+}
+
+body.green-mode .tab-bar button.retro-btn.is-active {
+  border-color: #5c9970;
+  background-color: #8cc99c;
+}
+
+body.green-mode .guestbook-box {
+  background-color: #e1f2e5;
+  border-color: #5c9970;
+}
+
+body.green-mode input.retro-input,
+body.green-mode select.retro-select,
+body.green-mode textarea.retro-textarea {
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+  background-color: #ffffff;
+  color: #132a1c;
+  border-color: #5c9970;
+}
+
+body.green-mode .gb-entry {
+  background-color: #ffffff;
+  border-color: #5c9970;
+}
+
+body.green-mode .gb-entry-meta {
+  color: #3a6b4a;
+  border-bottom-color: #a5d6b1;
+}
+
+body.green-mode .stamp-result {
+  background-color: #f4fbf5;
+  border-color: #2e7d32;
+  color: #143d22;
+}
+
+body.green-mode details.faq-item {
+  border-color: #5c9970;
+  background-color: #e1f2e5;
+}
+
+body.green-mode details.faq-item summary {
+  background-color: #c8e6cf;
+  color: #143d22;
+}
+
+body.green-mode details.faq-item[open] summary {
+  border-bottom-color: #5c9970;
+}
+
+body.green-mode .faq-answer {
+  background-color: #f4fbf5;
+}
+
+body.green-mode button.secret-trigger {
+  color: #78b38b;
+}
+
+body.green-mode button.secret-trigger:hover {
+  color: #1b5e20;
+}
+
+body.green-mode .secret-note {
+  border-color: #5c9970;
+  background-color: #e1f2e5;
+  color: #143d22;
+}
+
+body.green-mode .modal-overlay {
+  background-color: rgba(10, 28, 17, 0.72);
+}
+
+body.green-mode .modal-window {
+  background-color: #eef7f0;
+  border-color: #66a37a;
+}
+
+body.green-mode .modal-titlebar {
+  background-color: #1f5c36;
+  border-bottom-color: #143d22;
+}
+
+body.green-mode .map-frame-wrap {
+  border-color: #5c9970;
+  background-color: #e1f2e5;
+}
+
+body.green-mode .modal-statusbar {
+  background-color: #c8e6cf;
+  border-top-color: #5c9970;
+}
+
+body.green-mode table.modal-statusbar-table td.status-coords {
+  color: #143d22;
+}
+
+/* =====================================================================
+   11. MOBILE / ANDROID RESPONSIVE LAYOUT (<= 768px)
+   ===================================================================== */
+@media (max-width: 768px) {
+  body {
+    padding: 4px;
+  }
+
+  .page-wrapper {
+    width: 100%;
+    max-width: 100%;
+    padding: 6px;
+  }
+
+  .header-box {
+    padding: 8px 10px;
+  }
+
+  .header-flex {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .header-brand {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .logo-box {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
+
+  .header-box h1 {
+    font-size: 18px;
+  }
+
+  .header-subtitle {
+    font-size: 12px;
+  }
+
+  .header-controls {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 4px;
+  }
+
+  table.layout-table,
+  table.layout-table > tbody,
+  table.layout-table > tbody > tr,
+  td.sidebar,
+  td.main-content {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+    border-left: 0;
+  }
+
+  table.layout-table {
+    table-layout: auto;
+  }
+
+  .side-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    list-style-type: none;
+    padding-left: 0;
+  }
+
+  .side-menu li {
+    margin-bottom: 0;
+  }
+
+  td.main-content {
+    border-top: 1px solid #8a73a8;
+    padding-top: 10px;
+  }
+
+  body.green-mode td.main-content {
+    border-top-color: #6d3d99;
+  }
+
+  table.guestbook-form-table,
+  table.guestbook-form-table > tbody,
+  table.guestbook-form-table > tbody > tr,
+  table.guestbook-form-table td {
+    display: block;
+    width: 100%;
+    padding-right: 0;
+  }
+
+  table.guestbook-form-table td.gb-label {
+    width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .map-frame {
+    height: 260px;
+  }
+
+  table.modal-statusbar-table,
+  table.modal-statusbar-table > tbody,
+  table.modal-statusbar-table > tbody > tr,
+  table.modal-statusbar-table td {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  table.modal-statusbar-table td.status-actions {
+    margin-top: 4px;
+  }
+}
+
+/* =====================================================================
+   12. PRINT STYLES
+   ===================================================================== */
+@media print {
+  body,
+  body.green-mode {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    font-family: "Times New Roman", Times, serif !important;
+    padding: 0 !important;
+  }
+
+  .page-wrapper {
+    max-width: 100% !important;
+    border: 1px solid #333333 !important;
+    background-color: #ffffff !important;
+    padding: 16px !important;
+  }
+
+  .header-controls,
+  .side-action-wrap,
+  .badges-box,
+  .wheel-box,
+  .guestbook-box,
+  .tab-bar,
+  .footer-banners,
+  .bottom-meta-row,
+  .secret-note,
+  .modal-overlay,
+  .no-print {
+    display: none !important;
+  }
+}
