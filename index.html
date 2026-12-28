@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Проекты и документы — Фонд "Это Очень Важно"</title>
+  <title>The "This is Very Important" Foundation — Фонд "Это Очень Важно"</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="green-mode" data-page-title-key="navArchive">
+<body class="green-mode" data-page-title-key="pageTitle">
 
   <div class="page-wrapper" id="top">
 
@@ -39,8 +39,8 @@
             <div class="side-box">
               <div class="side-box-title" data-i18n="navTitle">Навигация</div>
               <ul class="side-menu">
-                <li><a href="index.html" data-i18n="navHome">Главная</a></li>
-                <li><a href="archive.html" class="is-current" data-i18n="navArchive">Проекты и документы</a></li>
+                <li><a href="index.html" class="is-current" data-i18n="navHome">Главная</a></li>
+                <li><a href="archive.html" data-i18n="navArchive">Проекты и документы</a></li>
                 <li><a href="appeals.html" data-i18n="navAppeals">Приёмная</a></li>
                 <li><a href="guestbook.html" data-i18n="navGuestbook">Гостевая книга</a></li>
               </ul>
@@ -75,41 +75,30 @@
           </td>
 
           <td class="main-content">
-            <h2 class="first-heading" id="projects" data-i18n="projectsHeading">Статьи и проекты</h2>
-            <p class="empty-note" data-i18n="projectsEmpty">Материалы будут добавлены позже.</p>
+            <h2 class="first-heading" data-i18n="aboutHeading">О фонде</h2>
+            <p data-i18n="aboutText">Фонд основан в 2013 году. Его главной целью является помощь населению мира по решениям экзистенциальных вопросов, вопросов, связанных с бытовыми вещами, политическая помощь и иные вопросы.</p>
 
-            <h3 class="sub-heading" data-i18n="archiveSubheading">Архив резолюций / Указы совета:</h3>
-            <div class="table-scroll-wrap">
-              <table class="retro-data-table">
-                <thead>
-                  <tr>
-                    <th data-i18n="colNo">№</th>
-                    <th data-i18n="colDoc">Документ</th>
-                    <th data-i18n="colStatus">Статус</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>№ 001/2013</td>
-                    <td data-i18n="doc1Title">Резолюция о базовой важности бытия</td>
-                    <td data-i18n="doc1Status">принято к сведению</td>
-                  </tr>
-                  <tr>
-                    <td>№ 004/2016</td>
-                    <td data-i18n="doc2Title">Указ о бытовых вопросах и порядке вещей</td>
-                    <td data-i18n="doc2Status">отложено до бытового прояснения</td>
-                  </tr>
-                  <tr>
-                    <td>№ 012/2026</td>
-                    <td data-i18n="doc3Title">Постановление о глобальном содействии</td>
-                    <td data-i18n="doc3Status">на рассмотрении</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h2 id="links" data-i18n="linksHeading">Ссылки</h2>
-            <p class="empty-note" data-i18n="linksEmpty">Ссылки будут добавлены позже.</p>
+            <h2 id="faq" data-i18n="faqHeading">FAQ</h2>
+            <details class="faq-item">
+              <summary data-i18n="faqQ1">Чем занимается фонд?</summary>
+              <p class="faq-answer" data-i18n="faqA1">Тем, что важно. Конкретный перечень задач утверждается ежеквартально и временно засекречен до 2031 года.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faqQ2">Почему фонд основан в 2013 году?</summary>
+              <p class="faq-answer" data-i18n="faqA2">В 2012 году конец света не состоялся, и потребовалась организация, которая разберётся со всем, что осталось.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faqQ3">Можно ли отменить экзистенциальный вопрос?</summary>
+              <p class="faq-answer" data-i18n="faqA3">Полностью — нет. Но его можно перенести на понедельник или временно перекрыть чашкой чая.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faqQ4">Когда рассмотрят мою жалобу?</summary>
+              <p class="faq-answer" data-i18n="faqA4">В порядке живой очереди. Текущее расчётное окно ожидания указано на штампе после подачи заявки.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faqQ5">Где хранятся мои записи?</summary>
+              <p class="faq-answer" data-i18n="faqA5">Записи гостевой книги хранятся в репозитории фонда (guestbook.json), а черновики обращений — локально в браузере (localStorage).</p>
+            </details>
           </td>
         </tr>
       </tbody>
