@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Проекты и документы — Фонд "Это Очень Важно"</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="green-mode" data-page-title-key="navArchive">
+
+  <div class="page-wrapper" id="top">
+
+    <div class="marquee-bar no-print">
+      <marquee scrollamount="4" id="marqueeText" data-i18n="marqueeText">*** ВНИМАНИЕ: По четвергам гравитация работает в тестовом режиме *** Напоминание: все жалобы, поданные до 2026 года, перенесены на понедельник *** Экзистенциальный статус: В ШТАТНОМ РЕЖИМЕ ***</marquee>
+    </div>
+
+    <div class="header-box" id="headerBox" data-logo-url="https://i.ibb.co/Swf6v735/Illuminati-Logo-svg.png">
+      <div class="header-flex">
+        <div class="header-brand">
+          <div class="logo-box" id="logoBox">
+            <img id="foundationLogo" alt="Foundation Logo" src="https://i.ibb.co/Swf6v735/Illuminati-Logo-svg.png">
+          </div>
+          <div class="header-titles">
+            <h1>The "This is Very Important" Foundation</h1>
+            <p class="header-subtitle">Фонд "Это Очень Важно"</p>
+          </div>
+        </div>
+        <div class="header-controls">
+          <button type="button" id="themeBtn" class="retro-btn">Вид: Фиолетовая</button>
+          <button type="button" id="langBtn" class="retro-btn">RU / EN</button>
+        </div>
+      </div>
+    </div>
+
+    <table class="layout-table">
+      <tbody>
+        <tr>
+          <td class="sidebar">
+            <div class="side-box">
+              <div class="side-box-title" data-i18n="navTitle">Навигация</div>
+              <ul class="side-menu">
+                <li><a href="index.html" data-i18n="navHome">Главная</a></li>
+                <li><a href="archive.html" class="is-current" data-i18n="navArchive">Проекты и документы</a></li>
+                <li><a href="appeals.html" data-i18n="navAppeals">Приёмная</a></li>
+                <li><a href="guestbook.html" data-i18n="navGuestbook">Гостевая книга</a></li>
+              </ul>
+              <div class="side-action-wrap">
+                <button type="button" id="whereBtn" class="retro-btn side-action-btn" data-i18n="whereBtn">Где работает фонд?</button>
+                <button type="button" id="dutyBtn" class="retro-btn side-action-btn" data-i18n="dutyBtn">Вызвать дежурного</button>
+              </div>
+              <div class="wheel-stamp" id="dutyStamp" style="display: none;"></div>
+            </div>
+
+            <div class="side-box">
+              <div class="side-box-title" data-i18n="statusTitle">Статус</div>
+              <p style="margin-bottom: 4px;"><strong data-i18n="updatedLabel">Обновлено:</strong> <span id="updatedDate">—</span></p>
+              <p style="margin-bottom: 0;"><strong data-i18n="stateLabel">Состояние:</strong> <span data-i18n="stateText">Работает в штатном режиме.</span></p>
+            </div>
+
+            <div class="side-box">
+              <div class="side-box-title" data-i18n="counterTitle">Счётчик</div>
+              <div class="hit-counter-display" id="hitCounter">000000</div>
+              <p class="counter-caption" data-i18n="counterCaption">проверено на экзистенциальную важность</p>
+            </div>
+
+            <div class="side-box badges-box">
+              <div class="retro-badge" data-i18n-html="badgeApproved">100% Важно —<br>Одобрено</div>
+            </div>
+
+            <div class="side-box wheel-box">
+              <div class="side-box-title" data-i18n="wheelTitle">Колесо важности</div>
+              <button type="button" id="wheelBtn" class="retro-btn side-action-btn" style="text-align: center;" data-i18n="wheelBtn">Узнать вердикт</button>
+              <div class="wheel-stamp" id="wheelStamp" data-i18n="wheelDefault">НАЖМИТЕ ДЛЯ ВЕРДИКТА</div>
+            </div>
+          </td>
+
+          <td class="main-content">
+            <h2 class="first-heading" id="projects" data-i18n="projectsHeading">Статьи и проекты</h2>
+            <p class="empty-note" data-i18n="projectsEmpty">Материалы будут добавлены позже.</p>
+
+            <h3 class="sub-heading" data-i18n="archiveSubheading">Архив резолюций / Указы совета:</h3>
+            <div class="table-scroll-wrap">
+              <table class="retro-data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="colNo">№</th>
+                    <th data-i18n="colDoc">Документ</th>
+                    <th data-i18n="colStatus">Статус</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>№ 001/2013</td>
+                    <td data-i18n="doc1Title">Резолюция о базовой важности бытия</td>
+                    <td data-i18n="doc1Status">принято к сведению</td>
+                  </tr>
+                  <tr>
+                    <td>№ 004/2016</td>
+                    <td data-i18n="doc2Title">Указ о бытовых вопросах и порядке вещей</td>
+                    <td data-i18n="doc2Status">отложено до бытового прояснения</td>
+                  </tr>
+                  <tr>
+                    <td>№ 012/2026</td>
+                    <td data-i18n="doc3Title">Постановление о глобальном содействии</td>
+                    <td data-i18n="doc3Status">на рассмотрении</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="links" data-i18n="linksHeading">Ссылки</h2>
+            <p class="empty-note" data-i18n="linksEmpty">Ссылки будут добавлены позже.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr class="classic-hr">
+
+    <div class="footer-banners no-print">
+      <div class="badge-88x31 badge-ie">Best viewed in IE 6.0 / 800×600</div>
+      <div class="badge-88x31 badge-notepad">Made with Notepad</div>
+      <div class="badge-88x31 badge-important">100% Очень Важно</div>
+      <div class="badge-88x31 badge-storage">Shared Guestbook</div>
+    </div>
+
+    <div class="bottom-meta-row">
+      <button type="button" id="secretBtn" class="secret-trigger" aria-expanded="false" aria-controls="secretNote">[§]</button>
+    </div>
+    <div class="secret-note" id="secretNote" data-i18n="secretNoteText">[ЗАСЕКРЕЧЕННАЯ ЗАПИСКА ФОНДА № 000/1999]: Если вы нашли этот блок, значит вы проявляете повышенный интерес к важному. Помните: не все важные дела срочные, и не все срочные дела заслуживают серьёзного лица.</div>
+  </div>
+
+  <div class="modal-overlay" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+    <div class="modal-window">
+      <div class="modal-titlebar">
+        <table class="modal-titlebar-table">
+          <tbody>
+            <tr>
+              <td class="modal-title-text" id="mapModalTitle" data-i18n="modalTitle">Где работает фонд</td>
+              <td class="modal-title-close">
+                <button type="button" id="closeMapX" class="modal-x-btn" aria-label="Закрыть">X</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-body">
+        <div class="map-frame-wrap">
+          <iframe
+            id="mapIframe"
+            class="map-frame"
+            title="Map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=20,0&amp;z=2&amp;output=embed">
+          </iframe>
+        </div>
+      </div>
+      <div class="modal-statusbar">
+        <table class="modal-statusbar-table">
+          <tbody>
+            <tr>
+              <td class="status-coords" data-i18n="mapStatusCoords">Регион: Мир (20.0° N, 0.0° E, масштаб: 2)</td>
+              <td class="status-actions">
+                <button type="button" id="resetMapBtn" class="retro-btn" data-i18n="mapResetBtn">Сбросить масштаб</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
